@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai Pratap Kodidasu — Data Scientist & ML Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080810;
+    --bg2: #0e0e1a;
+    --bg3: #13131f;
+    --accent: #00e5c0;
+    --accent2: #5b6af7;
+    --text: #f0eee8;
+    --muted: #7a7890;
+    --border: rgba(255,255,255,0.07);
+    --card: rgba(255,255,255,0.03);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 5vw;
+    background: rgba(8,8,16,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10rem 5vw 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 60% at 60% 40%, black 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,192,0.08) 0%, transparent 70%);
+    top: 10%; right: -10%;
+    pointer-events: none;
+    animation: pulse 6s ease-in-out infinite alternate;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(91,106,247,0.07) 0%, transparent 70%);
+    bottom: 5%; left: -5%;
+    pointer-events: none;
+    animation: pulse 8s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes pulse {
+    from { transform: scale(1); opacity: 0.6; }
+    to { transform: scale(1.15); opacity: 1; }
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  h1.hero-name {
+    font-size: clamp(3rem, 7vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+
+  h1.hero-name span {
+    display: block;
+    background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.5) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(1.2rem, 2.5vw, 2rem);
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+  }
+
+  .hero-title em {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .hero-desc {
+    max-width: 540px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    font-family: 'DM Mono', monospace;
+    font-weight: 300;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 0.75rem 2rem;
+    background: var(--accent);
+    color: #080810;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-outline {
+    padding: 0.75rem 2rem;
+    background: transparent;
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 4rem;
+    right: 5vw;
+    display: flex;
+    gap: 3rem;
+  }
+
+  .stat {
+    text-align: right;
+  }
+
+  .stat-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 7rem 5vw;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 48px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  h2.section-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .section-subtitle {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin-bottom: 4rem;
+    font-weight: 400;
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .about-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 2rem;
+  }
+
+  .info-item {
+    background: var(--bg2);
+    padding: 1.25rem;
+  }
+
+  .info-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .info-value {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--bg); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .skill-card {
+    background: var(--bg);
+    padding: 2rem;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 2px; height: 0;
+    background: var(--accent);
+    transition: height 0.3s ease;
+  }
+
+  .skill-card:hover { background: var(--bg3); }
+  .skill-card:hover::before { height: 100%; }
+
+  .skill-icon {
+    font-size: 22px;
+    margin-bottom: 1rem;
+    display: block;
+    width: 42px; height: 42px;
+    border-radius: 4px;
+    background: rgba(0,229,192,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .skill-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.02em;
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .exp-list { display: flex; flex-direction: column; gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+
+  .exp-item {
+    background: var(--bg2);
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 3rem;
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .exp-item:hover { background: var(--bg3); }
+
+  .exp-meta { position: relative; }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-company {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .exp-location {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .exp-role {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    font-weight: 400;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .exp-bullets li {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  .exp-bullets li strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* EDUCATION */
+  #education { background: var(--bg); }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .edu-card {
+    background: var(--bg);
+    padding: 2.5rem;
+    transition: background 0.2s;
+  }
+
+  .edu-card:hover { background: var(--bg3); }
+
+  .edu-degree-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .edu-degree {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-school {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .edu-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* CERTS */
+  .certs-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 3rem;
+  }
+
+  .cert-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 2px;
+    background: var(--card);
+    letter-spacing: 0.02em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .cert-badge:hover { border-color: rgba(0,229,192,0.3); color: var(--text); }
+
+  /* CONTACT */
+  #contact {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .contact-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-title {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-title span { color: var(--accent); }
+
+  .contact-sub {
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    text-decoration: none;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,229,192,0.04);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 5vw;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  footer span { color: var(--accent); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: rgba(0,229,192,0.2); border-radius: 2px; }
+
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+    .hero-stats { position: static; margin-top: 3rem; flex-wrap: wrap; }
+    .stat { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">SPK.dev</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-tag">Data Scientist · ML Engineer · GenAI</div>
+
+  <h1 class="hero-name">
+    <span>Sai Pratap</span>
+    <span>Kodidasu</span>
+  </h1>
+
+  <p class="hero-title">
+    Turning <em>raw data</em> into decisions at scale
+  </p>
+
+  <p class="hero-desc">
+    Building production-grade AI systems — RAG agents,<br>
+    ETL pipelines & LLM-powered applications that serve<br>
+    thousands of users in real time.
+  </p>
+
+  <div class="hero-btns">
+    <a href="#experience" class="btn-primary">View Experience</a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">6+</span>
+      <span class="stat-label">Years in Industry</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">1K+</span>
+      <span class="stat-label">Users Served Daily</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">80%</span>
+      <span class="stat-label">Query Deflection Rate</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — About</div>
+  <h2 class="section-title">End-to-end ownership.<br>Measurable outcomes.</h2>
+  <p class="section-subtitle">From raw data to production — without handholding.</p>
+
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I build systems that <strong>turn raw data into decisions</strong> — from production ETL pipelines and time-series forecasting models to GenAI agents serving thousands of users in real time.</p>
+      <p>Currently completing my <strong>M.S. in AI & Business Analytics</strong> at the University of South Florida, while serving as a Research Assistant where I built a <strong>RAG-powered AI agent</strong> integrated into MS Teams — cutting query resolution time from one week to minutes for 1000+ faculty and researchers.</p>
+      <p>Before that, four years in industry at <strong>Infosys</strong> and <strong>WV Automation</strong>, owning the full data stack — engineering ETL pipelines, building forecasting models, and deploying ML inference services at scale.</p>
+    </div>
+    <div>
+      <div class="about-info">
+        <div class="info-item">
+          <div class="info-label">Location</div>
+          <div class="info-value">Tampa, FL, USA</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Status</div>
+          <div class="info-value">Open to Work</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Education</div>
+          <div class="info-value">M.S. AI & BA — USF</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Experience</div>
+          <div class="info-value">6+ Years</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Roles</div>
+          <div class="info-value">DS · MLE · AI Engineer</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Email</div>
+          <div class="info-value" style="font-size:12px;">saiprathapk18@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">02 — Skills</div>
+  <h2 class="section-title">The full stack.</h2>
+  <p class="section-subtitle">From data ingestion to model deployment.</p>
+
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <div class="skill-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5c0" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="skill-name">GenAI & LLMs</div>
+      <div class="skill-tags">
+        <span class="tag">LangChain</span>
+        <span class="tag">RAG</span>
+        <span class="tag">OpenAI</span>
+        <span class="tag">Azure AI</span>
+        <span class="tag">Copilot Studio</span>
+        <span class="tag">Vector DBs</span>
+        <span class="tag">Prompt Engineering</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5c0" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M2 12h4M18 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      </div>
+      <div class="skill-name">Machine Learning</div>
+      <div class="skill-tags">
+        <span class="tag">ARIMA</span>
+        <span class="tag">Prophet</span>
+        <span class="tag">BERT</span>
+        <span class="tag">NLP</span>
+        <span class="tag">spaCy</span>
+        <span class="tag">PyTorch</span>
+        <span class="tag">K-fold CV</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5c0" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="20" cy="17" r="2"/></svg>
+      </div>
+      <div class="skill-name">Data Engineering</div>
+      <div class="skill-tags">
+        <span class="tag">PySpark</span>
+        <span class="tag">Airflow</span>
+        <span class="tag">ETL</span>
+        <span class="tag">Databricks</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Oracle DB</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5c0" stroke-width="1.5"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+      </div>
+      <div class="skill-name">Cloud & Infrastructure</div>
+      <div class="skill-tags">
+        <span class="tag">AWS S3</span>
+        <span class="tag">AWS Glue</span>
+        <span class="tag">Redshift</span>
+        <span class="tag">Lambda</span>
+        <span class="tag">CI/CD</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">Docker</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5c0" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <div class="skill-name">BI & Visualization</div>
+      <div class="skill-tags">
+        <span class="tag">Power BI</span>
+        <span class="tag">Power Automate</span>
+        <span class="tag">MS Teams</span>
+        <span class="tag">Dashboards</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5c0" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <div class="skill-name">Programming</div>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">R</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">Bitbucket</span>
+        <span class="tag">Git</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">03 — Experience</div>
+  <h2 class="section-title">Where I've built.</h2>
+  <p class="section-subtitle">Six years of shipping things that matter.</p>
+
+  <div class="exp-list reveal">
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Jan 2025 — Present</div>
+        <div class="exp-company">University of South Florida</div>
+        <div class="exp-location">Tampa, FL</div>
+      </div>
+      <div>
+        <div class="exp-role">Research Assistant — Data Science</div>
+        <ul class="exp-bullets">
+          <li>Built a <strong>Central Orchestrator AI Agent</strong> integrated into Microsoft Teams, enabling 1000+ faculty to query institutional data in natural language — cutting resolution time from <strong>1 week → 5 minutes</strong>.</li>
+          <li>Developed a <strong>RAG pipeline</strong> using LangChain and OpenAI LLMs via Azure AI and Copilot Studio with advanced prompt engineering for hallucination-resistant responses.</li>
+          <li>Implemented <strong>fine-tuned RAG retrieval</strong> backed by Vector Databases, achieving a <strong>52% reduction</strong> in search latency over prior keyword-based NLP.</li>
+          <li>Integrated Power Automate workflows with Databricks ETL pipelines, achieving an <strong>80% user query deflection rate</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Jun 2022 — Jul 2024</div>
+        <div class="exp-company">Infosys</div>
+        <div class="exp-location">Hyderabad, India</div>
+      </div>
+      <div>
+        <div class="exp-role">Data Scientist</div>
+        <ul class="exp-bullets">
+          <li>Engineered batch ETL pipelines using <strong>PySpark + Airflow</strong> landing data in AWS S3 → Glue → Redshift, reducing forecast error from <strong>15% → 5%</strong>.</li>
+          <li>Developed time-series forecasting models (ARIMA, STL, Prophet) with rolling-window backtesting, unlocking <strong>25% working-capital efficiency</strong>.</li>
+          <li>Optimized SQL on Redshift using partitioning, CTEs, window functions — cutting query latency <strong>66% faster</strong> and reducing infrastructure costs by <strong>22%</strong>.</li>
+          <li>Implemented CI/CD pipelines with <strong>Jenkins + Bitbucket</strong>, decreasing deployment time by <strong>40%</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Mar 2020 — May 2022</div>
+        <div class="exp-company">WV Automation</div>
+        <div class="exp-location">Hyderabad, India</div>
+      </div>
+      <div>
+        <div class="exp-role">Machine Learning Engineer</div>
+        <ul class="exp-bullets">
+          <li>Built batch ETL pipelines extracting from <strong>PostgreSQL + Oracle DB</strong> across 20+ regions, ensuring <strong>95%+ data completeness</strong> for ML models.</li>
+          <li>Deployed ML inference services via <strong>RESTful APIs</strong> powering <strong>1,000+ daily predictions</strong> across customer-service platforms.</li>
+          <li>Applied <strong>spaCy + BERT</strong> for semantic search and demand-signal clustering across 20,000+ daily queries, informing inventory and staffing decisions.</li>
+          <li>Automated ETL workflows with Airflow, eliminating <strong>60% of manual reporting effort</strong> and ensuring same-day data availability.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">04 — Education</div>
+  <h2 class="section-title">Academic roots.</h2>
+  <p class="section-subtitle">Where theory meets practice.</p>
+
+  <div class="edu-grid reveal">
+    <div class="edu-card">
+      <div class="edu-degree-type">Master's Degree</div>
+      <div class="edu-degree">Artificial Intelligence & Business Analytics</div>
+      <div class="edu-school">University of South Florida</div>
+      <div class="edu-period">Aug 2024 — May 2026</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree-type">Bachelor of Technology</div>
+      <div class="edu-degree">Mechanical Engineering</div>
+      <div class="edu-school">Godavari Institute of Engineering and Technology</div>
+      <div class="edu-period">Jun 2016 — May 2019</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree-type">Diploma</div>
+      <div class="edu-degree">Mechanical Engineering</div>
+      <div class="edu-school">Godavari Institute of Engineering and Technology</div>
+      <div class="edu-period">Jul 2013 — Apr 2016</div>
+    </div>
+  </div>
+
+  <div style="margin-top:4rem;">
+    <div class="section-label">Certifications</div>
+    <div class="certs-row reveal">
+      <span class="cert-badge">Git Essential Training</span>
+      <span class="cert-badge">Introduction to MongoDB</span>
+      <span class="cert-badge">Deep Learning for Images with PyTorch</span>
+      <span class="cert-badge">Deep Learning with PyTorch</span>
+      <span class="cert-badge">Redis Essential Training</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <div class="section-label" style="justify-content:center;">05 — Contact</div>
+    <h2 class="contact-title">Let's build<br><span>something great.</span></h2>
+    <p class="contact-sub">
+      Open to Data Scientist · ML Engineer · AI/ML Engineer · Applied Scientist roles.<br>
+      Based in Tampa, FL — available immediately.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:saiprathapk18@gmail.com" class="contact-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        saiprathapk18@gmail.com
+      </a>
+      <a href="tel:8135704658" class="contact-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.9 19.79 19.79 0 01.19 1.27 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.97 6.97l1.27-.52a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        (813) 570-4658
+      </a>
+      <a href="https://www.linkedin.com/in/sai-pratap-kodidasu-b49542327" target="_blank" class="contact-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+    <a href="mailto:saiprathapk18@gmail.com" class="btn-primary" style="display:inline-block;">Send a message →</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Sai Pratap Kodidasu</p>
+  <p>Built with <span>♥</span> · Tampa, FL</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
